@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --color-primary: #10b981;
+  --color-bg: #0f172a;
+  --color-card: #1e293b;
+  --color-math: #3b82f6;
+  --color-hmath: #8b5cf6;
+  --color-chem: #f59e0b;
+  --color-phys: #ec4899;
+  --color-bio: #10b981;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-white min-h-screen font-sans antialiased;
+  }
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+.tab-active {
+  @apply bg-primary text-white shadow-[0_10px_15px_-3px_rgba(16,185,129,0.5)];
+}
+
+.option-selected {
+  @apply border-primary bg-primary/15;
+}
+
+.question-card {
+  @apply transition-all duration-300 ease-in-out bg-card;
+}
+
+.question-card:hover {
+  @apply -translate-y-1 shadow-[25px_25px_50px_-12px_rgba(16,185,129,0.15)];
+}
+
+.subject-tag {
+  @apply px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider;
+}
+
+.tag-phys { @apply bg-phys/10 text-phys border border-phys/20; }
+.tag-chem { @apply bg-chem/10 text-chem border border-chem/20; }
+.tag-bio { @apply bg-bio/10 text-bio border border-bio/20; }
+.tag-math { @apply bg-math/10 text-math border border-math/20; }
+.tag-hmath { @apply bg-hmath/10 text-hmath border border-hmath/20; }
+.tag-general { @apply bg-white/10 text-white/60 border border-white/20; }
